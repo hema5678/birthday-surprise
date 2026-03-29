@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday 💖</title>
+
+<style>
+body {
+  text-align: center;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  font-family: Arial;
+  color: white;
+  padding: 20px;
+}
+
+/* ✨ Main heading */
+h1 {
+  margin-top: 60px;
+  font-size: 44px;
+  color: #ffffff;
+  text-shadow: 0 0 15px #ff4d6d, 0 0 25px #ff4d6d;
+}
+
+/* 💕 Sub text */
+p {
+  font-size: 22px;
+}
+
+/* 🎁 Button */
+button {
+  padding: 15px 25px;
+  border: none;
+  border-radius: 30px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 20px;
+  margin-top: 40px;
+}
+
+/* 💬 Message */
+#msg {
+  display: none;
+  margin-top: 40px;
+  font-size: 26px;
+  line-height: 1.9;
+  color: #ffffff;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7), 0 0 20px #ff4d6d;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Happy Birthday da Sanjay 🤍</h1>
+<p>You make my life so much happier 💕</p>
+
+<button onclick="showMsg()">Click for Surprise 🎁</button>
+
+<p id="msg"></p>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🎉 Confetti -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+
+// 💬 Message
+const text = `Happy Birthday da eruma 🤍. I don't know from the day we met namma ivlo close avom nu expect pannala. You're my best part of my life🤌🏻. Enna tha rendu peru sanda pottalum oruthanga vittu oruthanga irruku mattom. Na evlo tha thittunalum polambunalum enna tolerate pannitu enkooda ithana naal irrunthuruka. Nee romba nalla paiyan da enna konja setta pudichavan 😂. Na unna neraya hurt panniruka I'm sorry for that 😔. No matter what happens, no matter how far life takes us I’ll always be there for you. Unna vittu poiduvan mattu nenachudatha epovume unkooda irruntha apo apo tholla pannikitte irrupan 😜😂. On your special day, I just wish that your life is filled with endless happiness, success, and peace 😌. May everything you dream of come true, because you truly deserve all the good things in the world 🤍. Once again, Happy Birthday Sanjay 🤍 Stay happy, stay the amazing person you are, because that’s all I ever want for you 😊 Love you always as a friend 🫂🤍`;
+
+let i = 0;
+
+function typeEffect() {
+  if (i < text.length) {
+    document.getElementById("msg").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeEffect, 25);
+  }
+}
+
+function showMsg(){
+ document.getElementById("msg").style.display="block";
+
+ // 🎵 play music (mobile fix)
+ let music = document.getElementById("music");
+ music.muted = true;
+ music.play().then(() => {
+   music.muted = false;
+ });
+
+ // ✨ typing
+ typeEffect();
+
+ // 🎉 confetti
+ confetti({
+   particleCount: 150,
+   spread: 70,
+   origin: { y: 0.6 }
+ });
+}
+
+</script>
+
+</body>
+</html>
